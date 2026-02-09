@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>测试网站 - Cloudflare Pages</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 60px 40px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            text-align: center;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .icon {
+            font-size: 5em;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        h1 {
+            font-size: 2.5em;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .success {
+            color: #52c41a;
+            font-size: 1.2em;
+            margin-bottom: 30px;
+            padding: 15px;
+            background: #f6ffed;
+            border-radius: 8px;
+            border: 1px solid #b7eb8f;
+        }
+
+        .info {
+            background: #f0f0f0;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding: 10px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+        }
+
+        .label {
+            color: #666;
+            font-weight: 500;
+        }
+
+        .value {
+            color: #333;
+            font-weight: bold;
+        }
+
+        .features {
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .features h2 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .feature-item {
+            padding: 10px 0;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .feature-item:before {
+            content: "✓ ";
+            color: #52c41a;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            transition: transform 0.3s, opacity 0.3s;
+            margin: 5px;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        .time {
+            margin-top: 20px;
+            color: #999;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="icon">🚀</div>
+        <h1>部署成功！</h1>
+
+        <div class="success">
+            恭喜！你的网站已成功部署到 Cloudflare Pages
+        </div>
+
+        <div class="info">
+            <div class="info-item">
+                <span class="label">部署平台</span>
+                <span class="value">Cloudflare Pages</span>
+            </div>
+            <div class="info-item">
+                <span class="label">部署状态</span>
+                <span class="value" style="color: #52c41a;">运行中</span>
+            </div>
+            <div class="info-item">
+                <span class="label">当前页面</span>
+                <span class="value" id="currentUrl">加载中...</span>
+            </div>
+            <div class="info-item">
+                <span class="label">部署时间</span>
+                <span class="value" id="deployTime">-</span>
+            </div>
+        </div>
+
+        <div class="features">
+            <h2>已启用功能</h2>
+            <div class="feature-item">全球 CDN 加速</div>
+            <div class="feature-item">自动 HTTPS 证书</div>
+            <div class="feature-item">无限带宽流量</div>
+            <div class="feature-item">实时部署更新</div>
+        </div>
+
+        <div>
+            <a href="https://dash.cloudflare.com/" class="btn" target="_blank">
+                进入控制台
+            </a>
+        </div>
+
+        <div class="time" id="currentTime"></div>
+    </div>
+
+    <script>
+        // 显示当前URL
+        document.getElementById('currentUrl').textContent = window.location.hostname;
+
+        // 显示当前时间
+        function updateTime() {
+            const now = new Date();
+            document.getElementById('currentTime').textContent =
+                '当前时间：' + now.toLocaleString('zh-CN');
+        }
+        updateTime();
+        setInterval(updateTime, 1000);
+
+        // 显示部署时间
+        document.getElementById('deployTime').textContent = new Date().toLocaleString('zh-CN');
+    </script>
+</body>
+</html>
